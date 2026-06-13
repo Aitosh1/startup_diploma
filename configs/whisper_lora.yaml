@@ -1,0 +1,53 @@
+model:
+  base_model_id: "openai/whisper-large-v3"
+  output_dir: "models/whisper_lora_ru_kz"
+  language: "ru"
+  task: "transcribe"
+
+lora:
+  r: 32
+  lora_alpha: 64
+  lora_dropout: 0.05
+  bias: "none"
+  target_modules:
+    - "q_proj"
+    - "v_proj"
+    - "k_proj"
+    - "out_proj"
+    - "fc1"
+    - "fc2"
+
+training:
+  max_steps: 5000
+  per_device_train_batch_size: 8
+  per_device_eval_batch_size: 8
+  gradient_accumulation_steps: 2
+  learning_rate: 1.0e-4
+  warmup_steps: 500
+  gradient_checkpointing: true
+  fp16: true
+  evaluation_strategy: "steps"
+  eval_steps: 500
+  save_steps: 500
+  logging_steps: 100
+  predict_with_generate: true
+  generation_max_length: 225
+  load_best_model_at_end: true
+  metric_for_best_model: "wer"
+  greater_is_better: false           # меньший WER = лучше
+  report_to: "none"
+
+data:
+  ru_path: "data/processed/asr/common_voice_ru"
+  kz_path: "data/processed/asr/common_voice_kz"
+  max_ru_samples_train: 5000
+  max_kz_samples_train: 3000
+  max_ru_samples_val: 500
+  max_kz_samples_val: 300
+  min_duration_seconds: 1.0
+  max_duration_seconds: 30.0
+  sampling_rate: 16000
+
+inference:
+  max_audio_length_seconds: 30
+  beam_size: 5

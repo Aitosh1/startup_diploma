@@ -1,0 +1,36 @@
+# Окружение
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+.DS_Store
+
+# Секреты
+.env
+
+# Данные
+data/raw/
+data/processed/
+data/synthetic/
+data/transcribed/
+data/asr/
+data/icd10/*.index
+data/icd10/*.pkl
+
+# Модели
+models/
+
+# Логи
+logs/
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb
+
+# Архивы
+*.zip
+*.tar.gz
+
+# macOS
+.AppleDouble
+.LSOverride
